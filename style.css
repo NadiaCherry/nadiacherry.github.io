@@ -115,6 +115,8 @@ section {
 }
 
 .experience h2,
+.education h1,
+.awards h2,
 .projects h2,
 .skills h2,
 .resume h2 {
@@ -533,9 +535,49 @@ body:has(.profile-home) .nav-links {
 
 /* Honors and education */
 
+.awards-page > header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.awards-page .navbar {
+    position: static;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.awards-page .nav-links {
+    flex-wrap: wrap;
+    gap: 12px 35px;
+}
+
+.education {
+    padding: 40px 8% 0;
+}
+
+@media (max-width: 880px) {
+    .awards-page .nav-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 12px 4px;
+        font-size: 0.82rem;
+    }
+
+    .education h1,
+    .awards h2 {
+        font-size: 2rem;
+    }
+
+    .awards-page .awards-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 .education-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
     gap: 30px;
     margin-top: 50px;
 }
