@@ -7,29 +7,37 @@
 }
 
 html {
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(180deg, #081120 0%, #0B1120 45%, #111827 100%);
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 90% 30%, #102a47, transparent 56%), #090f1e;
+    background-attachment: fixed;
     color: white;
 }
 
 
 /* Navigation */
 
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    position: fixed;
-    width: 100%;
-    top: 0;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 7%;
     background: rgba(11, 17, 32, 0.85);
     backdrop-filter: blur(12px);
-    z-index: 1000;
+    border-bottom: 1px solid #223349;
 }
 
 .logo {
@@ -41,7 +49,24 @@ body {
 .nav-links {
     display: flex;
     list-style: none;
-    gap: 35px;
+    flex-flow: row wrap;
+    gap: 12px 24px;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 880px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 12px 4px;
+        font-size: 0.82rem;
+    }
 }
 
 .nav-links a {
@@ -97,30 +122,28 @@ body {
 
 /* Shared sections */
 
-section {
-    padding: 120px 10%;
-}
-
-.container {
-    max-width: 1100px;
+.profile-home,
+section > .container {
+    width: min(1120px, 86%);
     margin: 0 auto;
+    padding: clamp(36px, 6vh, 80px) 0;
 }
 
-.section-title {
-    color: #38BDF8;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
+.container > .section-title,
+.profile-home .profile-location {
+    color: #83d8ff;
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.78;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin: 0 0 10px;
 }
 
-.experience h2,
-.education h1,
-.awards h2,
-.projects h2,
-.skills h2,
-.resume h2 {
-    font-size: 42px;
+.container > h1,
+.awards h2 {
+    font-size: clamp(2rem, 4vw, 42px);
+    line-height: 1.2;
     margin-bottom: 30px;
 }
 
@@ -134,35 +157,7 @@ section {
     margin-bottom: 20px;
 }
 
-.experience,
-.projects,
-.skills,
-.resume {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-
 /* Home */
-
-body:has(.profile-home) {
-    min-height: 100vh;
-    background: radial-gradient(ellipse at 90% 30%, #102a47, transparent 56%), #090f1e;
-}
-
-body:has(.profile-home) .navbar {
-    position: static;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 20px 7%;
-    border-bottom: 1px solid #223349;
-}
-
-body:has(.profile-home) .nav-links {
-    display: flex;
-    flex-flow: row wrap;
-    gap: 12px 24px;
-    font-size: 0.92rem;
-}
 
 .profile-home h1 span,
 .profile-home a {
@@ -170,9 +165,6 @@ body:has(.profile-home) .nav-links {
 }
 
 .profile-home {
-    width: min(1120px, 86%);
-    margin: auto;
-    padding: clamp(36px, 6vh, 80px) 0;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     gap: 6%;
@@ -205,14 +197,6 @@ body:has(.profile-home) .nav-links {
 
 .profile-home p + p {
     margin-top: 14px;
-}
-
-.profile-home .profile-location {
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    margin-bottom: 10px;
-    color: #83d8ff;
 }
 
 .profile-home .profile-role {
@@ -270,45 +254,22 @@ body:has(.profile-home) .nav-links {
         grid-template-columns: 1fr;
         gap: 32px;
     }
-
-    body:has(.profile-home) .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    body:has(.profile-home) .nav-links {
-        position: static;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        width: 100%;
-        gap: 12px 4px;
-        font-size: 0.82rem;
-    }
 }
-
 
 /* Experience */
-
-.experience {
-    padding: 120px 8%;
-}
-
-.experience .container {
-    max-width: 1300px;
-    margin: auto;
-}
 
 .experience-card {
     background: #132238;
     border: 1px solid rgba(56, 189, 248, 0.15);
     border-radius: 20px;
-    padding: 45px;
-    margin-top: 50px;
+    padding: clamp(18px, 4vw, 45px);
+    margin-top: 30px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
 }
 
 .company {
     font-size: 3rem;
+    margin-bottom: 20px;
     font-weight: 700;
     color: white;
 }
@@ -395,7 +356,7 @@ body:has(.profile-home) .nav-links {
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 30px;
     margin-top: 50px;
 }
@@ -430,19 +391,9 @@ body:has(.profile-home) .nav-links {
 
 /* Skills */
 
-.skills {
-    padding: 120px 8%;
-}
-
-.skills .container {
-    max-width: 1300px;
-    margin: auto;
-}
-
 .skills-intro {
     max-width: 820px;
-    margin: 25px auto 70px;
-    text-align: center;
+    margin: 0 0 40px;
     color: #CBD5E1;
     line-height: 1.8;
 }
@@ -533,47 +484,7 @@ body:has(.profile-home) .nav-links {
 }
 
 
-/* Honors and education */
-
-.awards-page > header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.awards-page .navbar {
-    position: static;
-    flex-wrap: wrap;
-    gap: 16px;
-}
-
-.awards-page .nav-links {
-    flex-wrap: wrap;
-    gap: 12px 35px;
-}
-
-.education {
-    padding: 40px 8% 0;
-}
-
-@media (max-width: 880px) {
-    .awards-page .nav-links {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        width: 100%;
-        gap: 12px 4px;
-        font-size: 0.82rem;
-    }
-
-    .education h1,
-    .awards h2 {
-        font-size: 2rem;
-    }
-
-    .awards-page .awards-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
+/* Awards and education */
 
 .education-grid {
     display: grid;
@@ -610,10 +521,6 @@ body:has(.profile-home) .nav-links {
     color: #CBD5E1;
 }
 
-.awards {
-    padding: 120px 8%;
-}
-
 .awards-intro {
     max-width: 800px;
     margin: 30px 0 60px;
@@ -624,7 +531,7 @@ body:has(.profile-home) .nav-links {
 
 .awards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 35px;
 }
 
@@ -675,25 +582,10 @@ body:has(.profile-home) .nav-links {
 
 /* Resume */
 
-.resume {
-    padding: 140px 8%;
-}
-
-.resume .container {
-    max-width: 1200px;
-    margin: auto;
-    text-align: center;
-}
-
-.resume h2 {
-    font-size: 3rem;
-    margin: 15px 0 25px;
-}
-
 .resume-intro {
     color: #CBD5E1;
     max-width: 700px;
-    margin: 0 auto 70px;
+    margin: 0 0 40px;
     line-height: 1.8;
 }
 
@@ -739,7 +631,7 @@ body:has(.profile-home) .nav-links {
 
 .footer {
     padding: 40px 8%;
-    margin-top: 120px;
+    margin-top: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     text-align: center;
 }
