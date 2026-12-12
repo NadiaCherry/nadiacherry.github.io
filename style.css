@@ -408,82 +408,158 @@ section > .container {
 
 /* Skills */
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(28px, 5vw, 72px);
-    align-items: start;
+.skill-group {
+    border: 1px solid #29435e;
+    border-radius: 14px;
+    background: #101e32;
 }
 
-.skills-grid details {
-    border-top: 1px solid #293d54;
+.skill-group + .skill-group {
+    margin-top: 16px;
 }
 
-.skills-grid summary {
+.skill-group > summary {
+    cursor: pointer;
+    list-style: none;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 4px 12px;
-    padding: 17px 0;
-    list-style: none;
-    cursor: pointer;
+    gap: 4px 14px;
+    padding: 18px clamp(16px, 3vw, 28px);
+    border-radius: inherit;
 }
 
-.skills-grid summary::-webkit-details-marker {
+.skill-group summary::-webkit-details-marker {
     display: none;
 }
 
-.skills-grid strong {
-    font-size: 1.06rem;
+.skill-group strong {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
     font-weight: 600;
 }
 
-.skills-grid span {
+.skill-group span {
     grid-column: 1;
-    color: #bccbdd;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    color: #bdcde0;
+    font-size: 0.9rem;
 }
 
-.skills-grid summary::after {
+.skill-group > summary::after {
     content: "";
     grid-area: 1 / 2 / 3 / 3;
-    width: 8px;
-    height: 8px;
-    margin-right: 6px;
+    width: 10px;
+    height: 10px;
+    margin-right: 5px;
     border: solid #54c9ff;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
 
-.skills-grid details[open] summary::after {
+.skill-group[open] > summary::after {
     transform: rotate(225deg);
 }
 
-.skills-grid summary:hover,
-.skills-grid details[open] strong {
+.skill-group[open],
+.skill-group:hover {
+    border-color: #459ed0;
+}
+
+.skill-group summary:focus-visible {
+    outline: 2px solid #54c9ff;
+    outline-offset: 4px;
+}
+
+.skill-group[open] strong {
     color: #74d2ff;
 }
 
-.skills-grid summary:focus-visible {
-    outline: 2px solid #54c9ff;
-    outline-offset: 3px;
+.skill-topics {
+    list-style: none;
+    padding: 0 clamp(16px, 3vw, 28px) 6px;
 }
 
-.skills-grid ul {
-    padding: 0 0 18px 20px;
+.skill-topic {
+    border-top: 1px solid #293d54;
+}
+
+.skill-topic > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 10px 4px;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.96rem;
+    font-weight: 500;
+}
+
+.skill-topic > summary::before {
+    content: "";
+    flex: 0 0 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #54c9ff;
+}
+
+.skill-topic > summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0 5px 0 auto;
+    border: solid #74d2ff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+.skill-topic[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+.skill-topic[open] > summary,
+.skill-topic > summary:hover {
+    color: #74d2ff;
+}
+
+.skill-info {
+    max-width: 78ch;
+    padding: 0 12px 16px 22px;
     color: #d8e4f2;
-    font-size: 0.92rem;
-    line-height: 1.85;
+    font-size: 0.94rem;
+    line-height: 1.7;
 }
 
-.skills-grid li::marker {
-    color: #54c9ff;
+@media (prefers-reduced-motion: no-preference) {
+    .skill-topic > summary::after {
+        transition: transform 180ms ease;
+    }
+
+    .skill-topic[open] .skill-info {
+        animation: skill-slide 250ms ease-out;
+    }
+
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+        .skill-topic::details-content {
+            interpolate-size: allow-keywords;
+            height: 0;
+            overflow: clip;
+            transition: height 250ms ease, content-visibility 250ms allow-discrete;
+        }
+
+        .skill-topic[open]::details-content {
+            height: auto;
+        }
+    }
 }
 
-@media (max-width: 800px) {
-    .skills-grid {
-        grid-template-columns: 1fr;
+@keyframes skill-slide {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
     }
 }
 
