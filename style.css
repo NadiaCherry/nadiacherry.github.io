@@ -582,48 +582,54 @@ section > .container {
 
 /* Resume */
 
-.resume-intro {
-    color: #CBD5E1;
-    max-width: 700px;
-    margin: 0 0 40px;
-    line-height: 1.8;
-}
-
-.resume-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.resume-preview {
-    width: 100%;
-    max-width: 700px;
+.resume-feature {
+    padding: clamp(22px, 4vw, 46px);
+    border: 1px solid #2a4967;
+    border-left: 4px solid #54c9ff;
     border-radius: 18px;
-    border: 2px solid rgba(56, 189, 248, 0.15);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
-    transition: 0.35s ease;
-    cursor: pointer;
+    background: #101e32;
 }
 
-.resume-preview:hover {
-    transform: translateY(-10px) scale(1.02);
-    border-color: #38BDF8;
-    box-shadow: 0 30px 70px rgba(56, 189, 248, 0.25);
+.resume-feature h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    color: #74d2ff;
 }
 
-.resume-buttons {
-    margin-top: 40px;
+.resume-support {
+    margin-top: 38px;
+}
+
+.resume-support h2 {
+    font-size: 1.4rem;
+}
+
+.resume article p {
+    max-width: 72ch;
+    margin: 12px 0 22px;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.resume-actions {
     display: flex;
-    gap: 20px;
-    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 16px 24px;
 }
 
-.resume-date {
-    margin-top: 25px;
-    color: #94A3B8;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+.resume-actions .btn {
+    margin: 0;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+.resume-actions a[download] {
+    color: #74d2ff;
+    text-underline-offset: 4px;
+}
+
+.resume-actions a[download]:hover {
+    color: white;
 }
 
 
