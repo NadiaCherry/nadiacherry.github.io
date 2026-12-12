@@ -16,6 +16,81 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <style>
+        .employers:not([hidden]) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .employers button {
+            font: 500 0.95rem Poppins, sans-serif;
+            padding: 10px 20px;
+            border: 1px solid #304761;
+            border-radius: 9px;
+            background: #101e32;
+            color: #d8e4f2;
+            cursor: pointer;
+        }
+
+        .employers button:hover { border-color: #54c9ff; }
+        .employers [aria-selected="true"] { color: #081120; background: #54c9ff; }
+        #experience :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+        .job {
+            margin-top: 20px;
+            padding: clamp(20px, 3vw, 36px);
+            background: #101e32;
+            border: 1px solid #29435e;
+            border-radius: 18px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px 16px;
+            color: #b6c7da;
+            font-size: 0.92rem;
+        }
+
+        .job-meta strong, .job h3 { color: #74d2ff; }
+        .job h2 { font-size: clamp(1.35rem, 2.6vw, 2rem); margin: 10px 0; }
+        .job h3 { font-size: 1rem; margin-bottom: 6px; }
+        .job p { color: #ced9e9; line-height: 1.75; font-size: 0.96rem; }
+        .job > p { max-width: 88ch; }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 36px;
+            margin: 22px 0;
+            padding-top: 20px;
+            border-top: 1px solid #30445c;
+        }
+
+        .job ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+        .job li {
+            padding: 5px 11px;
+            border-radius: 6px;
+            background: #193450;
+            color: #c1eaff;
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 700px) {
+            .employers button { flex: 1 1 42%; padding: 10px 4px; }
+            .job-details { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .job:not([hidden]) { animation: show-job 220ms ease-out; }
+            @keyframes show-job {
+                from { opacity: 0; transform: translateY(5px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -32,113 +107,159 @@
             </ul>
         </nav>
     </header>
+    <main>
+        <section id="experience">
+            <div class="container">
+                <p class="section-title">Experience</p>
+                <h1>Professional Experience</h1>
+                <div class="employers" hidden role="tablist" aria-label="Employers">
+                    <button type="button" role="tab" id="tab-0" aria-controls="job-0" aria-selected="true" tabindex="0">Boeing</button>
+                    <button type="button" role="tab" id="tab-1" aria-controls="job-1" aria-selected="false" tabindex="-1">Crosswinds</button>
+                    <button type="button" role="tab" id="tab-2" aria-controls="job-2" aria-selected="false" tabindex="-1">Starbucks</button>
+                    <button type="button" role="tab" id="tab-3" aria-controls="job-3" aria-selected="false" tabindex="-1">CURO</button>
+                </div>
 
-<!-- ==========================
-     EXPERIENCE
-========================== -->
+                <article class="job" id="job-0" aria-label="Boeing / Spirit AeroSystems">
+                    <div class="job-meta">
+                        <strong>Boeing / Spirit AeroSystems</strong>
+                        <span>2026 · Contract</span>
+                    </div>
+                    <h2>Enterprise IT Support · Technical Team Lead</h2>
+                    <p>As one of three leads on an 11-person team, I helped coordinate the replacement of roughly 2,000 computers. My day started with technician assignments and often ended at someone’s desk, making sure they could get back to work.</p>
+                    <div class="job-details">
+                        <div>
+                            <h3>Simplifying scheduling</h3>
+                            <p>I helped move appointments from email to Microsoft Bookings. I matched each appointment to the old and new asset tags in Excel so technicians knew which device to take and where to go.</p>
+                        </div>
+                        <div>
+                            <h3>Supporting the team</h3>
+                            <p>I trained newer technicians, imaged Dell and HP devices, and checked Active Directory groups and mapped drives. When a swap needed more work, I coordinated the follow-up.</p>
+                        </div>
+                    </div>
+                    <ul aria-label="Skills and tools">
+                        <li>Windows 10/11</li>
+                        <li>Active Directory</li>
+                        <li>Microsoft Bookings</li>
+                        <li>Excel</li>
+                        <li>SharePoint</li>
+                        <li>USB imaging</li>
+                    </ul>
+                </article>
 
-<section id="experience" class="experience">
+                <article class="job" id="job-1" aria-label="Crosswinds Casino">
+                    <div class="job-meta">
+                        <strong>Crosswinds Casino</strong>
+                        <span>Oct 2025 – May 2026</span>
+                    </div>
+                    <h2>Cage Cashier</h2>
+                    <p>I handled guest transactions ranging from a few cents to more than $10,000. Every exchange required careful recordkeeping and clear communication with the person at my window.</p>
+                    <div class="job-details">
+                        <div>
+                            <h3>Cash controls</h3>
+                            <p>I followed check-cashing procedures, recorded transactions using 10-key entry, and reconciled my drawer at the end of each shift.</p>
+                        </div>
+                        <div>
+                            <h3>Guest service</h3>
+                            <p>I answered questions about transactions while keeping track of the cash at my station and protecting guest information.</p>
+                        </div>
+                    </div>
+                    <ul aria-label="Skills and tools">
+                        <li>Cash reconciliation</li>
+                        <li>10-key entry</li>
+                        <li>Check processing</li>
+                        <li>Confidentiality</li>
+                    </ul>
+                </article>
 
-<div class="container">
+                <article class="job" id="job-2" aria-label="Starbucks">
+                    <div class="job-meta">
+                        <strong>Starbucks</strong>
+                        <span>Jun 2022 – Oct 2025</span>
+                    </div>
+                    <h2>Barista</h2>
+                    <p>During a rush, I had to keep orders moving while making sure each customer felt heard. That experience shaped how I handle busy days in IT support.</p>
+                    <div class="job-details">
+                        <div>
+                            <h3>Customer care</h3>
+                            <p>I took orders, processed payments, and worked directly with customers to resolve concerns about their orders.</p>
+                        </div>
+                        <div>
+                            <h3>Teamwork</h3>
+                            <p>I moved between stations to help coworkers manage the queue and keep service consistent during peak hours.</p>
+                        </div>
+                    </div>
+                    <ul aria-label="Skills and tools">
+                        <li>Customer service</li>
+                        <li>Payment processing</li>
+                        <li>Team coordination</li>
+                        <li>Time management</li>
+                    </ul>
+                </article>
 
-<p class='section-title'>Experience</p>
-<h1>Professional Experience</h1>
+                <article class="job" id="job-3" aria-label="CURO Financial Technologies">
+                    <div class="job-meta">
+                        <strong>CURO Financial Technologies</strong>
+                        <span>Jun 2020 – Jun 2022</span>
+                    </div>
+                    <h2>Account Specialist</h2>
+                    <p>I helped customers understand their loan accounts over the phone and by email. Other representatives also transferred escalated calls to me when customers needed additional help.</p>
+                    <div class="job-details">
+                        <div>
+                            <h3>Resolving escalations</h3>
+                            <p>I listened to what had already happened, reviewed the account, and walked customers through payment options and next steps for overdue balances.</p>
+                        </div>
+                        <div>
+                            <h3>Protecting account information</h3>
+                            <p>I verified identities before discussing accounts, processed payments, and documented each interaction across multiple systems while meeting quality and response-time standards.</p>
+                        </div>
+                    </div>
+                    <ul aria-label="Skills and tools">
+                        <li>De-escalation</li>
+                        <li>Loan servicing</li>
+                        <li>Identity verification</li>
+                        <li>Quality assurance</li>
+                        <li>SLA compliance</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
 
-<div class="experience-card">
+    <script>
+        const employers = document.querySelector('.employers');
+        const tabs = [...employers.querySelectorAll('button')];
+        const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 
-<h2 class="company">
-Boeing
-</h2>
+        function selectEmployer(index) {
+            tabs.forEach((tab, i) => {
+                const selected = i === index;
+                tab.setAttribute('aria-selected', String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+                panels[i].hidden = !selected;
+            });
+        }
 
-<p class="job-title">
-Enterprise IT Support • Technical Team Lead
-</p>
-
-<p>
-I support a large-scale enterprise device refresh initiative by coordinating deployments, assisting end users, and helping lead daily operations. As one of the technical leads on an 11-person deployment team, I help organize workloads, support teammates, and ensure successful hardware deployments with minimal disruption to business operations.
-</p>
-
-<div class="experience-grid">
-
-<div class="info-card">
-
-<h3>
-Leadership
-</h3>
-
-<ul>
-
-<li>Coordinate daily operations for an 11-person deployment team.</li>
-
-<li>Assign work and priorities based on deployment schedules.</li>
-
-<li>Train and support newer technicians.</li>
-
-<li>Answer technical questions and assist with complex issues.</li>
-
-<li>Help keep enterprise deployments on schedule.</li>
-
-</ul>
-
-</div>
-
-<div class="info-card">
-
-<h3>
-Technical Experience
-</h3>
-
-<ul>
-
-<li>Enterprise Windows deployments.</li>
-
-<li>Active Directory administration.</li>
-
-<li>Microsoft Bookings scheduling.</li>
-
-<li>Excel asset tracking.</li>
-
-<li>SharePoint administration.</li>
-
-<li>Dell & HP enterprise hardware.</li>
-
-<li>USB device imaging.</li>
-
-<li>Windows troubleshooting.</li>
-
-<li>Enterprise documentation.</li>
-
-<li>Customer-focused IT support.</li>
-
-</ul>
-
-</div>
-
-</div>
-
-<div class="contributions">
-
-<h3>
-Professional Contributions
-</h3>
-
-<ul>
-
-<li>Improved deployment scheduling by supporting the transition from email coordination to Microsoft Bookings.</li>
-
-<li>Maintain accurate deployment documentation and enterprise asset records.</li>
-
-<li>Serve as a technical resource for teammates by providing guidance and troubleshooting assistance.</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
+        tabs.forEach((tab, i) => {
+            panels[i].setAttribute('role', 'tabpanel');
+            panels[i].setAttribute('aria-labelledby', tab.id);
+            panels[i].tabIndex = 0;
+            tab.addEventListener('click', () => selectEmployer(i));
+            tab.addEventListener('keydown', event => {
+                const keys = {
+                    ArrowRight: (i + 1) % tabs.length,
+                    ArrowLeft: (i + tabs.length - 1) % tabs.length,
+                    Home: 0,
+                    End: tabs.length - 1
+                };
+                if (!Object.hasOwn(keys, event.key)) return;
+                event.preventDefault();
+                selectEmployer(keys[event.key]);
+                tabs[keys[event.key]].focus();
+            });
+        });
+        selectEmployer(0);
+        employers.hidden = false;
+    </script>
 
 <!-- FOOTER -->
 
