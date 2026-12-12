@@ -389,6 +389,23 @@ section > .container {
 }
 
 
+.project-link {
+    color: #74d2ff;
+    font-weight: 600;
+    text-underline-offset: 4px;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+    color: white;
+}
+
+@media (min-width: 780px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 /* Skills */
 
 .skills-intro {
