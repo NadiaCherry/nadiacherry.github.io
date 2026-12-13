@@ -8,6 +8,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-greeting {
+            display: grid;
+            grid-template-columns: clamp(96px, 26%, 148px) minmax(0, 1fr);
+            align-items: start;
+            gap: 12px;
+        }
+
+        .profile-greeting img {
+            width: 128%;
+            height: auto;
+            margin: 2.6rem 0 0 -16%;
+            pointer-events: none;
+        }
+
+        .profile-greeting h1 span { display: block; }
+
+        @media (max-width: 600px), (min-width: 881px) and (max-width: 1100px) {
+            .profile-greeting {
+                grid-template-columns: 26% minmax(0, 1fr);
+                gap: 8px;
+            }
+            .profile-greeting h1 { font-size: clamp(1.75rem, 6.5vw, 2.35rem); }
+            .profile-greeting .profile-role { font-size: 0.94rem; }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -26,9 +52,14 @@
 
     <main class="profile-home">
         <div class="profile-story">
-            <p class="profile-location">Wichita, Kansas</p>
-            <h1>Hi, I’m <span>Nadia Cherry.</span></h1>
-            <p class="profile-role">Enterprise IT Support Professional</p>
+            <div class="profile-greeting">
+                <img src="assets/mini-nadia.png" alt="" width="1086" height="1448">
+                <div>
+                    <p class="profile-location">Wichita, Kansas</p>
+                    <h1>Hi, I’m <span>Nadia Cherry.</span></h1>
+                    <p class="profile-role">Enterprise IT Support Professional</p>
+                </div>
+            </div>
 
             <section>
                 <h2>About Me</h2>
