@@ -37,36 +37,9 @@
             pointer-events: none;
         }
         .mini-nadia svg { position: absolute; inset: 0 auto auto 0; }
-        .mini-nadia svg > g { visibility: hidden; }
-        .mini-nadia[data-pose="surprise"] .startled,
-        .mini-nadia[data-pose="wave"] .shy { visibility: visible; }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .mini-nadia[data-pose="surprise"] {
-                animation: nadia-hop 380ms ease-out;
-            }
-            .mini-nadia[data-pose="wave"] .forearm {
-                transform-origin: 710px 608px;
-                animation: nadia-lift 1.95s ease-in-out both;
-            }
-            .mini-nadia[data-pose="wave"] .hand {
-                transform-origin: 826px 385px;
-                animation: nadia-wave 1.95s ease-in-out both;
-            }
-        }
-        @keyframes nadia-hop {
-            35% { transform: translateY(-6px); }
-        }
-        @keyframes nadia-lift {
-            0%, 100% { transform: rotate(52deg); opacity: 0; }
-            10%, 90% { transform: rotate(0); opacity: 1; }
-            45% { transform: rotate(4deg); }
-        }
-        @keyframes nadia-wave {
-            0%, 18%, 50%, 84%, 100% { transform: rotate(0); }
-            27%, 60% { transform: rotate(-16deg); }
-            41%, 74% { transform: rotate(21deg); }
-        }
+        .mini-nadia svg > g { opacity: 0; }
+        .mini-nadia .lift { transform-origin: 715px 590px; }
+        .mini-nadia .wrist { transform-origin: 718px 376px; }
 
         .profile-greeting h1 span { display: block; }
 
@@ -100,62 +73,76 @@
             <div class="profile-greeting">
                 <button type="button" class="mini-nadia" aria-label="Say hi to Mini Nadia">
                     <img src="assets/mini-nadia.png" alt="" width="1086" height="1448">
-                    <svg viewBox="0 0 1086 1448" aria-hidden="true" focusable="false">
-                        <g class="startled">
-                            <g fill="#fffafa" stroke="#1c0e14" stroke-width="7">
-                                <ellipse cx="469" cy="223" rx="34" ry="26" transform="rotate(12 469 223)"/>
-                                <ellipse cx="572" cy="196" rx="38" ry="29" transform="rotate(-20 572 196)"/>
+                    <svg viewBox="0 0 1086 1448" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="blush">
+                                <stop stop-color="#ef3958" stop-opacity=".8"/>
+                                <stop offset="1" stop-color="#fc5368" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="sleeve">
+                                <stop stop-color="#35252d"/>
+                                <stop offset="1" stop-color="#150f14"/>
+                            </linearGradient>
+                            <g id="iris">
+                                <ellipse rx="16" ry="20" fill="#291920"/>
+                                <path d="M-12 6Q0 16 12 6Q0 26-12 6" fill="#ab5838"/>
+                                <circle cx="-5" cy="-7" r="6" fill="white"/>
+                                <circle cx="8" cy="5" r="3" fill="white"/>
                             </g>
-                            <g fill="#180f13">
-                                <circle cx="470" cy="224" r="13"/><circle cx="569" cy="197" r="14"/>
-                            </g>
-                            <g fill="white">
-                                <circle cx="475" cy="218" r="5"/><circle cx="574" cy="191" r="5"/>
-                            </g>
-                            <path fill="#f28543" d="M486 273 Q540 263 596 244 L585 298 Q551 327 521 311Z"/>
-                            <ellipse cx="543" cy="287" rx="20" ry="24" fill="#511d25" stroke="#a73d34" stroke-width="5"/>
-                            <path d="M530 298 Q542 285 557 297 Q545 316 530 298" fill="#ef8883"/>
-                            <path d="M748 119l49 -57 M767 163l75 -19 M697 79l12 -60" fill="none" stroke="#8ddfff" stroke-width="15" stroke-linecap="round"/>
+                        </defs>
+                        <g class="notice">
+                            <path fill="#fff8f5" stroke="#200f14" stroke-width="5" d="M440 216Q475 186 498 229Q461 260 440 216 M540 217Q545 166 606 173Q600 222 540 217"/>
+                            <use href="#iris" x="469" y="223"/>
+                            <use href="#iris" x="571" y="195"/>
+                            <path fill="#190f14" d="M425 207Q471 184 498 229Q472 202 440 222Z M540 217Q548 164 599 168L615 164L601 183Q562 172 540 217"/>
+                            <path fill="#f48643" d="M486 272L518 268L590 246L578 301Q547 324 519 306Z"/>
+                            <ellipse cx="543" cy="286" rx="15" ry="19" fill="#60212b" stroke="#ac4939" stroke-width="4"/>
+                            <path d="M533 297Q543 285 554 296Q544 309 533 297" fill="#ff9392"/>
                         </g>
-                        <g class="shy">
-                            <g fill="#ef5260" opacity=".49">
-                                <ellipse cx="476" cy="255" rx="27" ry="13"/>
-                                <ellipse cx="597" cy="226" rx="28" ry="14"/>
+                        <g class="spark" stroke="#bfefff" stroke-width="12" stroke-linecap="round">
+                            <path d="M725 114l35-52 M757 153l63-20 M679 77l4-36"/>
+                        </g>
+                        <g class="blink">
+                            <path fill="#f18a50" d="M429 216 Q464 189 499 217L498 237Q457 257 429 216 M535 198Q557 173 610 169L606 200Q576 228 536 222Z"/>
+                            <path fill="#1b0b10" d="M428 218L441 221Q466 201 496 232Q465 218 443 234Z M540 214Q557 173 597 182L612 174L598 196Q570 185 540 214"/>
+                        </g>
+                        <g class="flustered">
+                            <ellipse cx="474" cy="253" rx="42" ry="23" fill="url(#blush)"/>
+                            <ellipse cx="598" cy="224" rx="42" ry="23" fill="url(#blush)"/>
+                            <path fill="#9be5ff" stroke="#345471" stroke-width="3" d="M662 163Q699 200 682 214Q664 226 658 206Q656 195 662 163"/>
+                            <path stroke="white" stroke-width="5" stroke-linecap="round" d="M665 195l2 10"/>
+                        </g>
+                        <g class="pocket">
+                            <path fill="#1b1318" d="M645 640Q681 609 706 650L703 698L681 715Z"/>
+                            <path fill="#434e70" stroke="#161022" stroke-width="6" d="M645 631L686 718L704 690Z"/>
+                        </g>
+                        <g class="lift" stroke="#100b0f" stroke-width="9" stroke-linejoin="round">
+                            <g class="wrist">
+                                <path fill="#f78946" d="M685 404L684 365Q680 346 660 320L639 288Q632 271 644 268Q653 265 665 281L681 296L669 220Q668 204 680 205Q689 205 692 220L706 272L706 196Q706 181 718 181Q729 182 729 198L731 267L744 208Q748 194 758 197Q770 200 766 218L754 282L777 244Q787 230 796 239Q803 246 796 261L773 319Q768 336 751 360L747 407Z"/>
+                                <path fill="none" stroke="#bb562e" stroke-width="4" stroke-linecap="round" d="M682 296Q707 300 719 326 M722 287Q737 283 750 288"/>
                             </g>
-                            <path fill="#f28543" d="M486 273 Q540 263 596 244 L585 298 Q551 327 521 311Z"/>
-                            <path d="M503 282 Q539 282 575 263 Q576 300 542 304 Q519 304 503 282Z" fill="#fffafa" stroke="#752e2c" stroke-width="5"/>
-                            <path d="M515 293 Q548 297 572 276" stroke="#c38b88" stroke-width="3" fill="none"/>
-                            <path d="M422 155 Q447 160 464 143 M514 122 Q536 137 563 118" stroke="#181014" stroke-width="9" stroke-linecap="round" fill="none"/>
-                            <path d="M705 650 Q749 667 697 715 L682 725 L646 639 L687 625Z" fill="#1b1318"/>
-                            <path d="M643 629L686 722Q706 696 693 666Z" fill="#404967" stroke="#130f17" stroke-width="7"/>
-                            <g class="forearm" stroke="#100c11" stroke-width="10" stroke-linejoin="round">
-                                <g class="hand" fill="#f68945">
-                                    <path d="M796 410 L794 368 Q751 337 746 288 Q744 268 759 271 L786 305 L774 215 Q773 189 794 195 L815 276 L816 180 Q820 156 839 174 L845 272 L861 196 Q868 177 883 192 L874 282 L902 231 Q915 219 923 236 L892 328 Q884 354 864 369 L860 419Z"/>
-                                    <path d="M786 305 Q812 304 823 333" fill="none" stroke="#bc572d" stroke-width="5"/>
-                                </g>
-                                <path d="M674 576 Q728 509 761 396 L889 417 Q872 570 776 652 Q670 729 653 632Z" fill="#1e171c"/>
-                                <path d="M752 379 Q820 359 894 398 L883 461 Q820 422 734 439Z" fill="#271b21"/>
-                                <path d="M741 440 Q824 417 881 461 M672 580 Q722 551 751 568" fill="none" stroke="#60404a" stroke-width="8"/>
-                            </g>
+                            <path fill="url(#sleeve)" d="M654 408Q722 380 784 414L790 538Q807 612 756 642Q685 680 652 618Q617 563 647 510Z"/>
+                            <path fill="#271a22" d="M642 386Q719 350 792 387L793 452Q723 420 639 452Z"/>
+                            <path fill="none" stroke="#60434d" stroke-width="7" d="M642 447Q715 414 790 447 M645 510Q666 492 705 496 M666 597Q697 625 721 619"/>
                         </g>
                     </svg>
                 </button>
                 <div>
                     <p class="profile-location">Wichita, Kansas</p>
-                    <h1>Hi, Iâ€™m <span>Nadia Cherry.</span></h1>
+                    <h1>Hi, I&rsquo;m <span>Nadia Cherry.</span></h1>
                     <p class="profile-role">Enterprise IT Support Professional</p>
                 </div>
             </div>
 
             <section>
                 <h2>About Me</h2>
-                <p>I got my start in customer service, where I was often the person people spoke to after theyâ€™d already tried everything else. Thatâ€™s where I learned to listen first and ask better questions.</p>
+                <p>I got my start in customer service, where I was often the person people spoke to after they&rsquo;d already tried everything else. That&rsquo;s where I learned to listen first and ask better questions.</p>
                 <p>I brought that same approach to IT. While working full time, I took evening classes at Wichita Technical Institute, studying computer technology, network administration, and security. By graduation, I was helping lead a team of technicians at Boeing.</p>
             </section>
 
             <section>
-                <h2>Where Iâ€™m Headed</h2>
-                <p>Even after Iâ€™ve fixed a problem, I still want to know what changed and how I can trace it back. Thatâ€™s what draws me to digital forensics and defensive cybersecurity.</p>
+                <h2>Where I&rsquo;m Headed</h2>
+                <p>Even after I&rsquo;ve fixed a problem, I still want to know what changed and how I can trace it back. That&rsquo;s what draws me to digital forensics and defensive cybersecurity.</p>
             </section>
         </div>
 
@@ -168,7 +155,7 @@
             </ul>
             <h3>Awards &amp; Recognition</h3>
             <ul>
-                <li>Made the Directorâ€™s Academic Honor Roll and earned a Letter of Excellence for two consecutive quarters.</li>
+                <li>Made the Director&rsquo;s Academic Honor Roll and earned a Letter of Excellence for two consecutive quarters.</li>
                 <li>Received a Certificate of Appreciation for system administration at the 2026 Heartspring IT Talent Hunt.</li>
             </ul>
             <h3>Team Leadership</h3>
@@ -181,12 +168,47 @@
     </main>
     <script>
         const miniNadia = document.querySelector('.mini-nadia');
+        let playing = false;
 
-        function greetVisitor() {
-            if (miniNadia.dataset.pose) return;
-            miniNadia.dataset.pose = 'surprise';
-            setTimeout(() => { miniNadia.dataset.pose = 'wave'; }, 520);
-            setTimeout(() => { delete miniNadia.dataset.pose; }, 2470);
+        async function greetVisitor() {
+            if (playing) return;
+            playing = true;
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const motions = [];
+            function animate(part, frames) {
+                const element = miniNadia.querySelector(part);
+                const keys = frames.map(([offset, opacity, transform]) => ({
+                    offset, opacity, transform: reduced ? 'none' : transform || 'none',
+                    easing: 'cubic-bezier(.37,0,.25,1)'
+                }));
+                motions.push(element.animate(keys, { duration: 2900 }).finished);
+            }
+
+            try {
+                animate('.notice', [[0,0],[.045,1],[.21,1],[.255,0],[1,0]]);
+                animate('.spark', [[0,0,'translate(-8px,10px)'],[.08,1],[.24,0,'translate(18px,-20px)'],[1,0]]);
+                animate('.blink', [[0,0],[.19,0],[.23,1],[.28,0],[.4,0],[.47,1],[.73,1],[.82,0],[1,0]]);
+                animate('.flustered', [[0,0],[.23,0],[.38,1],[.8,1],[1,0]]);
+                if (!reduced) {
+                    animate('.pocket', [[0,0],[.26,0],[.34,1],[.83,1],[.92,0],[1,0]]);
+                    animate('.lift', [
+                        [0,0,'rotate(174deg) scale(.4)'],[.26,0,'rotate(174deg) scale(.4)'],
+                        [.32,1,'rotate(105deg) scale(.64)'],[.44,1,'rotate(12deg)'],
+                        [.53,1,'rotate(19deg)'],[.63,1,'rotate(12deg)'],
+                        [.73,1,'rotate(18deg)'],[.8,1,'rotate(14deg)'],
+                        [.88,1,'rotate(98deg) scale(.62)'],[.94,0,'rotate(174deg) scale(.4)'],[1,0]
+                    ]);
+                    animate('.wrist', [
+                        [0,1,'rotate(12deg)'],[.33,1,'rotate(12deg)'],
+                        [.46,1,'rotate(-28deg)'],[.56,1,'rotate(6deg)'],
+                        [.66,1,'rotate(-26deg)'],[.76,1,'rotate(4deg)'],
+                        [.83,1,'rotate(-10deg)'],[1,1,'rotate(14deg)']
+                    ]);
+                }
+                await Promise.all(motions);
+            } finally {
+                playing = false;
+            }
         }
 
         miniNadia.addEventListener('pointerenter', event => {
