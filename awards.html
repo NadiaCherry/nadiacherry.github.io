@@ -76,6 +76,38 @@
         @media (prefers-reduced-motion: reduce) {
             .award-card, .award-image, .education-card { transition: none; transform: none !important; }
         }
+        .education-grid { align-items: start; margin-top: 0; gap: 20px; }
+        .education-card:hover { transform: none; }
+        .education-card li { margin: 0; border-top: 1px solid #293d56; }
+        .education-card summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 46px;
+            padding: 10px 0;
+            cursor: pointer;
+            list-style: none;
+        }
+        .education-card summary::-webkit-details-marker { display: none; }
+        .education-card summary::after {
+            content: "";
+            flex: none;
+            width: 7px;
+            height: 7px;
+            margin: 0 4px 4px auto;
+            border: solid #83d8ff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .education-card details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+        .education-card summary:hover, .education-card details[open] summary { color: #83d8ff; }
+        .education-card details p { padding: 0 12px 14px 0; font-size: .91rem; line-height: 1.7; }
+        @media (prefers-reduced-motion: no-preference) {
+            .education-card details[open] p { animation: reveal-topic .18s ease-out; }
+            @keyframes reveal-topic {
+                from { opacity: 0; transform: translateY(-4px); }
+            }
+        }
     </style>
 </head>
 
@@ -183,16 +215,66 @@
             Information Technology Program
             </p>
             <ul>
-            <li>CompTIA A+ Coursework</li>
-            <li>Networking Fundamentals</li>
-            <li>Windows Administration</li>
-            <li>Linux Administration</li>
-            <li>Cybersecurity Fundamentals</li>
-            <li>Active Directory Labs</li>
-            <li>Virtualization</li>
-            <li>PowerShell</li>
-            <li>Azure Labs</li>
-            <li>Wireshark Labs</li>
+            <li>
+                <details name="award-topic">
+                    <summary>CompTIA A+ Coursework</summary>
+                    <p>I learned to narrow down a computer problem by checking the hardware, operating system and applications one at a time.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Networking Fundamentals</summary>
+                    <p>In Cisco Packet Tracer, I connected PCs, switches and firewalls. I changed IP addresses and subnet masks to see which devices could communicate.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Windows Administration</summary>
+                    <p>I practiced Windows Server administration at WTI. At work, I prepared Windows 10 and 11 computers and checked that employees had the applications they needed.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Linux Administration</summary>
+                    <p>I studied how Linux organizes files and how user and group permissions determine who can read, change or run them.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Cybersecurity Fundamentals</summary>
+                    <p>I studied phishing, malware and account security. In an isolated lab, I observed how a virus behaved when Windows Security was disabled.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Active Directory Labs</summary>
+                    <p>I learned how group membership affects access. I later used that knowledge at work to check whether employees could reach the shared files they needed.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Virtualization</summary>
+                    <p>I used Oracle VirtualBox to create a Windows sandbox where I could test security settings without changing my own computer.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>PowerShell</summary>
+                    <p>I practiced using commands to inspect Windows settings and gather information for troubleshooting.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Azure Labs</summary>
+                    <p>I followed a guided Microsoft Azure walkthrough to explore cloud services and see how resources are organized in the Azure portal.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Wireshark Labs</summary>
+                    <p>I traced a DNS lookup for netflix.com in Wireshark and examined the IPv6 addresses returned in the response.</p>
+                </details>
+            </li>
             </ul>
             </div>
             <div class="education-card">
@@ -201,14 +283,54 @@
             Current Learning
             </p>
             <ul>
-            <li>CompTIA A+ (Graduating October 2026)</li>
-            <li>CompTIA Network+ (Planned)</li>
-            <li>CompTIA Security+ (Planned)</li>
-            <li>Java Programming</li>
-            <li>HTML & CSS Development</li>
-            <li>JavaScript Fundamentals</li>
-            <li>Cybersecurity Fundamentals</li>
-            <li>PowerShell Scripting</li>
+            <li>
+                <details name="award-topic">
+                    <summary>CompTIA A+ (Graduating October 2026)</summary>
+                    <p>I earned my CompTIA A+ certification. I use those troubleshooting skills when setting up workstations and helping employees through device changes.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>CompTIA Network+ (Planned)</summary>
+                    <p>I plan to build on my Packet Tracer labs by learning more about routing, switching and how to isolate connectivity problems.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>CompTIA Security+ (Planned)</summary>
+                    <p>I plan to expand my understanding of access controls, threat detection and incident response as I prepare for Security+.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Java Programming</summary>
+                    <p>I’m building my understanding of how variables store information, conditions guide decisions and loops repeat tasks in Java.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>HTML &amp; CSS Development</summary>
+                    <p>My portfolio gives me a place to practice structuring pages with HTML and using CSS to adapt layouts for phones and larger screens.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>JavaScript Fundamentals</summary>
+                    <p>I’m learning how JavaScript responds to clicks and key presses. The award viewer on this page is an example of how those events change what you see.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>Cybersecurity Fundamentals</summary>
+                    <p>I’m exploring how to compare system logs with network activity to decide whether an unusual event needs a closer look.</p>
+                </details>
+            </li>
+            <li>
+                <details name="award-topic">
+                    <summary>PowerShell Scripting</summary>
+                    <p>I’m learning to combine commands into reusable scripts so I can repeat the same checks across Windows devices.</p>
+                </details>
+            </li>
             </ul>
             </div>
             </div>
