@@ -19,9 +19,37 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .employers:not([hidden]) {
+            --peek-width: clamp(104px, 13vw, 158px);
+            --peek-inset: clamp(22px, 4vw, 54px);
+            position: relative;
+            padding-right: calc(var(--peek-width) + var(--peek-inset) + 12px);
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+        }
+
+        /* Mirror the homepage portrait and clip it at the card's top edge. */
+        .employers::after {
+            content: "";
+            position: absolute;
+            right: var(--peek-inset);
+            bottom: -20px;
+            width: var(--peek-width);
+            aspect-ratio: 1 / 0.69;
+            background: url("assets/mini-nadia.png") center top / 260% auto no-repeat;
+            transform: scaleX(-1);
+            pointer-events: none;
+        }
+
+        @media (max-width: 700px) {
+            .employers:not([hidden]) {
+                --peek-width: clamp(68px, 21vw, 106px);
+                --peek-inset: 14px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .employers button[type="button"] { font-size: .8rem; min-height: 44px; }
         }
 
         .employers button {
