@@ -28,16 +28,17 @@
             gap: 8px;
         }
 
-        /* Mirror the homepage portrait and clip it at the card's top edge. */
+        /* Let the fingertips overlap the card border. */
         .employers::after {
             content: "";
             position: absolute;
             right: var(--peek-inset);
             bottom: -20px;
             width: var(--peek-width);
-            aspect-ratio: 1 / 0.69;
-            background: url("assets/mini-nadia.png") center top / 260% auto no-repeat;
-            transform: scaleX(-1);
+            aspect-ratio: 4 / 3;
+            background: url("assets/mini-nadia-curious.png") center bottom / contain no-repeat;
+            transform: translateY(3%);
+            z-index: 1;
             pointer-events: none;
         }
 
