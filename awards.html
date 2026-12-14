@@ -16,6 +16,67 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <style>
+        .featured {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: clamp(24px, 4vw, 56px);
+            background: linear-gradient(120deg, #192f4a, #101c31);
+        }
+        .featured h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25; margin-bottom: 14px; }
+        .download { display: inline-block; margin-top: 20px; color: #83d8ff; text-underline-offset: 4px; }
+        .gallery-heading { margin: 48px 0 22px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+        .awards-intro { margin: 0 0 24px; font-size: 1rem; }
+        .awards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        .awards-grid .award-card { padding: 20px; }
+        .award-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+        .awards-grid .award-date { font-size: .86rem; margin-bottom: 12px; }
+        .awards-grid .award-description { font-size: .91rem; }
+        .preview { display: block; position: relative; cursor: zoom-in; }
+        .award-image { display: block; object-fit: contain; background: #091323; margin: 0; }
+        .featured img { height: auto; }
+        .awards-grid .preview { margin-bottom: 18px; }
+        .preview::after {
+            content: "Enlarge";
+            position: absolute; bottom: 10px; right: 10px;
+            background: #091323ef; color: white; font-size: .78rem;
+            border: 1px solid #486580; border-radius: 20px; padding: 5px 12px;
+        }
+        .award-card:hover { transform: none; box-shadow: none; }
+        .award-card:hover .award-image { transform: none; }
+        .preview:is(:hover,:focus-visible) img { transform: scale(1.025); }
+        :focus-visible { outline: 3px solid #83d8ff; outline-offset: 4px; }
+        body:has(dialog[open]) { overflow: hidden; }
+        dialog {
+            margin: auto; width: min(94vw, 1050px); max-height: 94dvh;
+            border: 1px solid #385571; border-radius: 16px;
+            background: #101c31; color: white; padding: 16px;
+        }
+        dialog::backdrop { background: #030817ed; }
+        dialog img { display: block; width: 100%; height: 65dvh; object-fit: contain; }
+        .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .viewer-bar:last-child { margin-top: 12px; }
+        dialog h2 { font-size: 1rem; }
+        dialog button {
+            font: inherit; font-size: .9rem; cursor: pointer; min-height: 44px;
+            color: #a3e2ff; background: #182e48; border: 1px solid #385571;
+            padding: 6px 12px; border-radius: 10px;
+        }
+        dialog button:hover { border-color: #38bdf8; }
+        @media (max-width: 1000px) {
+            .awards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 740px) {
+            .featured, .awards-grid { grid-template-columns: 1fr; }
+            .featured, .education-card { padding: 20px; }
+            dialog img { height: 56dvh; }
+            dialog button { padding: 5px 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .award-card, .award-image, .education-card { transition: none; transform: none !important; }
+        }
+    </style>
 </head>
 
 <body>
@@ -33,256 +94,174 @@
         </nav>
     </header>
 
-<main>
-<section class="education">
-    <div class="container">
-        <p class="section-title">AWARDS</p>
-        <h1>Education &amp; Awards</h1>
+<main id="awards">
+    <section class="education">
+        <div class="container">
+            <p class="section-title">Awards</p>
+            <h1>Education &amp; Awards</h1>
+            <article class="award-card featured">
+                <a class="preview" href="assets/awards/wti-diploma-2026.pdf" aria-label="Preview Wichita Technical Institute Diploma, October 8, 2026">
+                    <img class="award-image" src="assets/awards/wti-diploma-2026.png" alt="Wichita Technical Institute Diploma, October 8, 2026">
+                </a>
+                <div>
+                    <h2>Wichita Technical Institute Diploma</h2>
+                    <p class="award-date">October 8, 2026</p>
+                    <p class="award-description">I earned my diploma in Computer Technology &amp; Network Administration.</p>
+                    <a class="download" href="assets/awards/wti-diploma-2026.pdf" download>Download diploma (PDF) &darr;</a>
+                </div>
+            </article>
 
-<div class="education-grid">
-
-<div class="education-card">
-
-<h3>Wichita Technical Institute</h3>
-
-<p class="education-subtitle">
-Information Technology Program
-</p>
-
-<ul>
-
-<li>CompTIA A+ Coursework</li>
-
-<li>Networking Fundamentals</li>
-
-<li>Windows Administration</li>
-
-<li>Linux Administration</li>
-
-<li>Cybersecurity Fundamentals</li>
-
-<li>Active Directory Labs</li>
-
-<li>Virtualization</li>
-
-<li>PowerShell</li>
-
-<li>Azure Labs</li>
-
-<li>Wireshark Labs</li>
-
-</ul>
-
-</div>
-
-<div class="education-card">
-
-<h3>Professional Development</h3>
-
-<p class="education-subtitle">
-Current Learning
-</p>
-
-<ul>
-
-<li>CompTIA A+ (Graduating October 2026)</li>
-
-<li>CompTIA Network+ (Planned)</li>
-
-<li>CompTIA Security+ (Planned)</li>
-
-<li>Java Programming</li>
-
-<li>HTML & CSS Development</li>
-
-<li>JavaScript Fundamentals</li>
-
-<li>Cybersecurity Fundamentals</li>
-
-<li>PowerShell Scripting</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- AWARDS &amp; RECOGNITION -->
-
-<section id="awards" class="awards">
-
-    <div class="container">
-
-        <p class="section-title">
-            AWARDS &amp; RECOGNITION
-        </p>
-
-        <h2>
-            Academic Excellence &amp; Recognition
-        </h2>
-
-        <p class="awards-intro">
+            <h2 class="gallery-heading">Academic Excellence &amp; Recognition</h2>
+            <p class="awards-intro">
             Throughout my IT education, I've consistently been recognized for
             academic excellence, technical ability, and hands on performance.
             These recognitions reflect my commitment to continuous learning,
             professional growth, and technical excellence.
         </p>
+            <div class="awards-grid">
+                <article class="award-card">
+                    <a class="preview" href="assets/awards/heartspring.png" aria-label="Preview Heartspring IT Talent Hunt, March 13, 2026">
+                        <img class="award-image" src="assets/awards/heartspring.png" alt="Heartspring IT Talent Hunt, March 13, 2026">
+                    </a>
+                    <div>
+                        <h3>Heartspring IT Talent Hunt</h3>
+                        <p class="award-date">March 13, 2026</p>
+                        <p class="award-description">Awarded a Certificate of Appreciation for demonstrating exceptional System Administration skills during the Heartspring IT Talent Hunt.</p>
+                    </div>
+                </article>
 
-        <div class="awards-grid">
+                <article class="award-card">
+                    <a class="preview" href="assets/awards/letter-excellence-2026.png" aria-label="Preview Letter of Excellence, February – April 2026">
+                        <img class="award-image" src="assets/awards/letter-excellence-2026.png" alt="Letter of Excellence, February – April 2026">
+                    </a>
+                    <div>
+                        <h3>Letter of Excellence</h3>
+                        <p class="award-date">February – April 2026</p>
+                        <p class="award-description">Awarded for earning a 98%+ GPA during the academic quarter, recognizing exceptional academic achievement.</p>
+                    </div>
+                </article>
 
-            <div class="award-card">
-                <a href="assets/awards/wti-diploma-2026.pdf" target="_blank" rel="noopener">
-                    <img src="assets/awards/wti-diploma-2026.png"
-                         alt="View Nadia Cherry's Wichita Technical Institute diploma (PDF)"
-                         class="award-image" style="object-fit: contain">
-                </a>
-                <h3>Wichita Technical Institute Diploma</h3>
-                <p class="award-date">October 8, 2026</p>
-                <p class="award-description">I earned my diploma in Computer Technology &amp; Network Administration.</p>
+                <article class="award-card">
+                    <a class="preview" href="assets/awards/honor-roll-2026.png" aria-label="Preview Director's Academic Honor Roll, February – April 2026">
+                        <img class="award-image" src="assets/awards/honor-roll-2026.png" alt="Director's Academic Honor Roll, February – April 2026">
+                    </a>
+                    <div>
+                        <h3>Director's Academic Honor Roll</h3>
+                        <p class="award-date">February – April 2026</p>
+                        <p class="award-description">Recognized for outstanding academic performance and technical excellence.</p>
+                    </div>
+                </article>
+
+                <article class="award-card">
+                    <a class="preview" href="assets/awards/letter-excellence-2025.png" aria-label="Preview Letter of Excellence, November 2025 – January 2026">
+                        <img class="award-image" src="assets/awards/letter-excellence-2025.png" alt="Letter of Excellence, November 2025 – January 2026">
+                    </a>
+                    <div>
+                        <h3>Letter of Excellence</h3>
+                        <p class="award-date">November 2025 – January 2026</p>
+                        <p class="award-description">Earned a second Letter of Excellence by maintaining a 98%+ GPA during consecutive academic quarters.</p>
+                    </div>
+                </article>
+
+                <article class="award-card">
+                    <a class="preview" href="assets/awards/honor-roll-2025.png" aria-label="Preview Director's Academic Honor Roll, November 2025 – January 2026">
+                        <img class="award-image" src="assets/awards/honor-roll-2025.png" alt="Director's Academic Honor Roll, November 2025 – January 2026">
+                    </a>
+                    <div>
+                        <h3>Director's Academic Honor Roll</h3>
+                        <p class="award-date">November 2025 – January 2026</p>
+                        <p class="award-description">Recognized for consistent academic achievement and dedication to technical education.</p>
+                    </div>
+                </article>
             </div>
 
-            <!-- Award 1 -->
-
-            <div class="award-card">
-
-        <a href="assets/awards/heartspring.png" target="_blank">
-
-    <img
-        src="assets/awards/heartspring.png"
-        alt="Heartspring IT Talent Hunt Certificate"
-        class="award-image">
-
-</a>
-
-                <h3>Heartspring IT Talent Hunt</h3>
-
-                <p class="award-date">
-                    March 13, 2026
-                </p>
-
-                <p class="award-description">
-                    Awarded a Certificate of Appreciation for demonstrating
-                    exceptional System Administration skills during the
-                    Heartspring IT Talent Hunt.
-                </p>
-
+            <h2 class="gallery-heading">Education &amp; Professional Development</h2>
+            <div class="education-grid">
+            <div class="education-card">
+            <h3>Wichita Technical Institute</h3>
+            <p class="education-subtitle">
+            Information Technology Program
+            </p>
+            <ul>
+            <li>CompTIA A+ Coursework</li>
+            <li>Networking Fundamentals</li>
+            <li>Windows Administration</li>
+            <li>Linux Administration</li>
+            <li>Cybersecurity Fundamentals</li>
+            <li>Active Directory Labs</li>
+            <li>Virtualization</li>
+            <li>PowerShell</li>
+            <li>Azure Labs</li>
+            <li>Wireshark Labs</li>
+            </ul>
             </div>
-
-            <!-- Award 2 -->
-
-            <div class="award-card">
-
-            <a href="assets/awards/letter-excellence-2026.png" target="_blank">
-
-    <img
-        src="assets/awards/letter-excellence-2026.png"
-        class="award-image"
-        alt="Letter of Excellence 2026">
-
-</a>
-
-                <h3>Letter of Excellence</h3>
-
-                <p class="award-date">
-                    February – April 2026
-                </p>
-
-                <p class="award-description">
-                    Awarded for earning a 98%+ GPA during the academic quarter,
-                    recognizing exceptional academic achievement.
-                </p>
-
+            <div class="education-card">
+            <h3>Professional Development</h3>
+            <p class="education-subtitle">
+            Current Learning
+            </p>
+            <ul>
+            <li>CompTIA A+ (Graduating October 2026)</li>
+            <li>CompTIA Network+ (Planned)</li>
+            <li>CompTIA Security+ (Planned)</li>
+            <li>Java Programming</li>
+            <li>HTML & CSS Development</li>
+            <li>JavaScript Fundamentals</li>
+            <li>Cybersecurity Fundamentals</li>
+            <li>PowerShell Scripting</li>
+            </ul>
             </div>
-
-            <!-- Award 3 -->
-
-            <div class="award-card">
-
-                <a href="assets/awards/honor-roll-2026.png" target="_blank">
-
-    <img
-        src="assets/awards/honor-roll-2026.png"
-        class="award-image"
-        alt="Director's Honor Roll 2026">
-
-</a>
-
-                <h3>Director's Academic Honor Roll</h3>
-
-                <p class="award-date">
-                    February – April 2026
-                </p>
-
-                <p class="award-description">
-                    Recognized for outstanding academic performance and
-                    technical excellence.
-                </p>
-
             </div>
-
-            <!-- Award 4 -->
-
-            <div class="award-card">
-
-                <a href="assets/awards/letter-excellence-2025.png" target="_blank">
-
-    <img
-        src="assets/awards/letter-excellence-2025.png"
-        class="award-image"
-        alt="Letter of Excellence 2025">
-
-</a>
-
-                <h3>Letter of Excellence</h3>
-
-                <p class="award-date">
-                    November 2025 – January 2026
-                </p>
-
-                <p class="award-description">
-                    Earned a second Letter of Excellence by maintaining
-                    a 98%+ GPA during consecutive academic quarters.
-                </p>
-
-            </div>
-
-            <!-- Award 5 -->
-
-            <div class="award-card">
-
-                <a href="assets/awards/honor-roll-2025.png" target="_blank">
-
-    <img
-        src="assets/awards/honor-roll-2025.png"
-        class="award-image"
-        alt="Director's Honor Roll 2025">
-
-</a>
-
-                <h3>Director's Academic Honor Roll</h3>
-
-                <p class="award-date">
-                    November 2025 – January 2026
-                </p>
-
-                <p class="award-description">
-                    Recognized for consistent academic achievement and
-                    dedication to technical education.
-                </p>
-
-            </div>
-
         </div>
-
-    </div>
-
-</section>
-
+    </section>
 </main>
+
+<dialog aria-labelledby="document-title">
+    <div class="viewer-bar">
+        <h2 id="document-title" aria-live="polite"></h2>
+        <button type="button" autofocus>Close</button>
+    </div>
+    <img alt="">
+    <div class="viewer-bar">
+        <button type="button" id="prev">&larr; Previous</button>
+        <span id="position"></span>
+        <button type="button" id="next">Next &rarr;</button>
+    </div>
+</dialog>
+<script>
+    const viewer = document.querySelector('dialog');
+    const previews = [...document.querySelectorAll('.preview')];
+    let current = 0;
+
+    function showDocument(index) {
+        current = (index + previews.length) % previews.length;
+        const source = previews[current].querySelector('img');
+        const image = viewer.querySelector('img');
+        image.src = source.src;
+        image.alt = source.alt;
+        document.querySelector('#document-title').textContent = source.alt;
+        document.querySelector('#position').textContent = (current + 1) + ' / ' + previews.length;
+    }
+
+    previews.forEach((link, index) => {
+        link.addEventListener('click', event => {
+            if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            showDocument(index);
+            viewer.showModal();
+        });
+    });
+    viewer.querySelector('button').onclick = () => viewer.close();
+    document.querySelector('#prev').onclick = () => showDocument(current - 1);
+    document.querySelector('#next').onclick = () => showDocument(current + 1);
+    viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') showDocument(current - 1);
+        if (event.key === 'ArrowRight') showDocument(current + 1);
+    });
+    viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+    });
+</script>
 
 <!-- FOOTER -->
 
